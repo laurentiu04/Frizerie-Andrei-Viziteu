@@ -30,11 +30,11 @@
 		width: min(30rem, 70vw);
 		box-sizing: border-box;
 		position: relative;
+		margin: 0.5rem 0;
 
 		.select {
     		width: 100%;
             border: none;
-            /*margin: 0 10px 0 10px;*/
 		}
 
 		.select p:not( .select .subtitle){
@@ -43,7 +43,7 @@
 		
 		.select .option .subtitle{
     		font-size: var(--font_size_subtitle);
-    		color: var(--color_light_blue);
+    		color: #fdcc62
 		}
 	}
 
@@ -82,6 +82,7 @@
 		overflow-y: hidden;
 		max-height: 100% !important;
 		min-height: 0;
+		gap: 0.5rem;
 
 		.grid-headers,
 		.grid-row {
@@ -101,9 +102,9 @@
 		}
 
 		.grid-headers {
-			border-top: 1px solid var(--color_dark_blue);
-			border-bottom: 1px solid var(--color_dark_blue);
-			color: var(--color_dark_blue);
+			border-top: 1px solid rgba(155, 155, 155, 0.2);
+			border-bottom: 1px solid rgba(155, 155, 155, 0.2);
+			color: rgba(155, 155, 155, 0.2);
 		}
 
 		.grid-headers p {
@@ -116,7 +117,7 @@
 		.grid-row p:first-child {
 			text-align: center;
 			justify-self: center;
-			color: var(--color_dark_blue);
+			color: #52575b;
 		}
 
 		.grid-row p,
@@ -126,9 +127,11 @@
 
 		.grid-row {
 			font-size: 1rem;
-			border-bottom: 1px solid var(--color_dark_blue);
+			/* border-bottom: 1px solid rgba(155, 155, 155, 0.2); */
+			background-color: #191c20;
 			align-items: start;
 			animation: 0.5s fadeIn forwards;
+			border-radius: 0.5rem
 		}
 
 		.grid-row .edit-options {
@@ -220,11 +223,14 @@
 		}
 
 		.bookings-list {
+			display: flex;
+			flex-direction: column;
 			overflow-y: auto;
 			overflow-x: hidden;
 			/* flex: 1; */
 			min-width: max-content;
 			min-height: 0;
+			gap: 0.25rem;
 
 			.bookingsLoadingAnim {
 			    height: 3.5rem;

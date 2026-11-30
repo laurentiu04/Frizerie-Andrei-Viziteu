@@ -1,13 +1,11 @@
 import { Route, Routes } from "react-router-dom";
-import Navbar from "./Navbar";
-import Home from "./Home";
-import Admin from "./Admin";
-import Services from "./Services"
-import Contact from "./contact";
-import AdminLogin from "./AdminLogin";
-import axios from "axios";
-import { useState } from "react";
-import BookingPage from "./BookingPage";
+import Navbar from "./main_site/Navbar";
+import Home from "./main_site/Home";
+import Dashboard from "./admin_page/Dashboard";
+import Services from "./main_site/Services"
+import Contact from "./main_site/contact";
+import AdminLogin from "./admin_page/Login";
+import BookingPage from "./main_site/BookingPage";
 
 function App() {
 	return (
@@ -15,7 +13,7 @@ function App() {
 			<Routes>
 				<Route path="/" element={<Home />} />
 				<Route path="/programare" element={<BookingPage />} />
-				<Route path="/admin" element={<Admin />} />
+				<Route path="/admin" element={<Dashboard />} />
 				<Route path="/admin-login" element={<AdminLogin />} />
 				<Route path="/servicii" element={<Services />} />
 				<Route path="/contact" element={<Contact />} />

@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
-import Select from "./Select";
+import Select from "../custom_components/Select";
 import Navbar from "./Navbar";
 import "./bookingPage.css";
 
 // >===============> IMAGE IMPORT <================<
-import barber_img from "./assets/barber_img.webp";
-import calendar_img from "./assets/calendar.png";
-import clock_img from "./assets/clock.png";
-import info_img from "./assets/info.png";
+import barber_img from "../assets/barber_img.webp";
+import calendar_img from "../assets/calendar.png";
+import clock_img from "../assets/clock.png";
+import info_img from "../assets/info.png";
 // <===============================================>
 
 import axios from "axios";
-import { formatTime, getAvailableBookingSlots, getBookingDates} from "./DBUtils";
+import { formatTime, getAvailableBookingSlots, getBookingDates} from "../DBUtils";
 import { color } from "@mui/system";
 
 function BookingPage() {

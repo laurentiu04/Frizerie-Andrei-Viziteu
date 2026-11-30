@@ -1,15 +1,16 @@
-import "./adminBookings.css";
+import "./Bookings.css";
 
-// >=========> IMG IMPORT <==========<
-import loading from "./assets/loading.svg"
-import edit from "./assets/edit.png";
-import Select from "./Select";
-// <=================================>
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { getAvailableBookingSlots, getBookingDates, getBookingsFor } from "./DBUtils";
+import { getAvailableBookingSlots, getBookingDates, getBookingsFor } from "../../DBUtils";
 
-function AdminBookings() {
+// < IMAGE IMPROTS =====================>
+import loading from "../assets/loading.svg"
+import edit from "../assets/edit.png";
+import Select from "../../custom_components/Select"
+// <====================================>
+
+function Bookings() {
   const [reloadVar, setReloadVar] = useState(-1);
   const [loadingFlag, setLoading] = useState(false);
 	const [dayOps, setDayOps] = useState(null);
@@ -349,4 +350,4 @@ useEffect(() => {
 	);
 }
 
-export default AdminBookings;
+export default Bookings;

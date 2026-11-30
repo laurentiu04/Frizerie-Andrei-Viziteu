@@ -37,7 +37,7 @@
 	}
 
 	.select .options-ct::-webkit-scrollbar {
-		height: 4px;
+		height: 0;
 	}
 
 	.select .options-ct::-webkit-scrollbar-thumb {

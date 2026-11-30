@@ -1,19 +1,18 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./admin.css";
-import AdminBookings from "./adminBookings";
-import AdminSchedule from "./adminSchedule";
+import "./Dashboard.css";
+import Bookings from "./bookings/Bookings";
+import AdminSchedule from "./schedule/Schedule";
 import axios from "axios";
+
 axios.defaults.withCredentials = true;
 
-// =====> Images imports <=====
-
+// < IMAGE IMPORTS ===================>
 import Logo from "./assets/Short_Logo.png";
 import appointments_icon from "./assets/appointments-icon.svg";
 import schedule_icon from "./assets/schedule-icon.svg";
 import statistics_icon from "./assets/statistics-icon.svg";
-
-// <==========================>
+// <==================================>
 
 function Admin() {
 	document.querySelector("body").style.background = "#131619";
@@ -101,13 +100,12 @@ function Admin() {
 				<div className="main-ct">
 					{currentTab === "programari" ?
 					<>
-						<h1 className="tabName">PROGRAMĂRI</h1>
-						<AdminBookings />
+						<Bookings />
 					</>
 					: null}
 					{currentTab === "edit_program" ?
 					<>
-						<h1 className="tabName">PROGRAM LUCRU</h1>
+						<h1 className="tabName">Program lucru</h1>
 						<AdminSchedule />
 					</>
 					: null}

@@ -1,7 +1,7 @@
 import "./navbar.css";
-import Logo from "./assets/Logo.svg";
+import Logo from "../assets/Logo.svg";
 import { Link } from "react-router-dom";
-import MenuIcon from "./assets/menu-icon.svg";
+import MenuIcon from "../assets/menu-icon.svg";
 import { useEffect, useState } from "react";
 
 function Navbar() {

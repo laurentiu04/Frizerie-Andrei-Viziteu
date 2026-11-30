@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "./select.css";
-import arrowLeft from "./assets/arrow.png";
-import arrowRight from "./assets/arrow-right.png";
+import arrowLeft from "../assets/arrow.png";
+import arrowRight from "../assets/arrow-right.png";
 
 function Select({ options, icon, onChange, className, selected, onEmptyMessage }) {
 	const containerRef = useRef(null);
