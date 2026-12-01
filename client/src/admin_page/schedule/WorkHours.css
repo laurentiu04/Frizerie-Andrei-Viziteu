@@ -1,7 +1,7 @@
 .work-hours {
     display: flex;
     flex-direction: column;
-    row-gap: 1.5rem; 
+    row-gap: 1.5rem;
 
     section {
         display: flex;
@@ -19,12 +19,14 @@
         padding: 0.5rem 0 0.5rem 1.7rem;
     }
 
-    .start, .end {
+    .start,
+    .end {
         display: grid;
         grid-template-columns: 5rem min-content;
         height: min-content;
         align-items: center;
         gap: 1rem;
+
         p {
             margin: 0;
             color: #838c9a;
@@ -49,7 +51,7 @@
         color: #fdcc62;
     }
 
-    input::placeholder{
+    input::placeholder {
         color: #878e95;
     }
 
@@ -60,11 +62,78 @@
     .new {
         outline: 1px solid rgba(258, 204, 86, 1);
     }
-}
 
-.work-hours .custom {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 0.5rem;
+    .add-menu {
+        position: absolute;
+        width: max-content;
+        height: max-content;
+        background-color: #101214;
+        border-radius: 1rem;
+        inset: 0;
+        margin: auto;
+        padding: 2rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+
+        .menu-title h1 {
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .menu-title p {
+            margin: 0;
+            opacity: 0.5;
+            color: #97b9db;
+        }
+
+        input {
+            width: 10rem;
+            color: white;
+        }
+
+        section {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .button {
+            padding: 0.25rem 2rem;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .cancel {
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+            height: 1.8rem;
+        }
+
+        .cancel:hover {
+            outline: 1px solid #ac4a4a;
+            color: #ac4a4a;
+            opacity: 1;
+        }
+
+        .button.add {
+            background: #fdcc62;
+            color: #101214;
+        }
+
+        .button.add.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
 }

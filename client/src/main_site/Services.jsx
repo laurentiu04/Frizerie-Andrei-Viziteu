@@ -35,7 +35,7 @@ function Services() {
             <h1 className="title">{service["name"]}</h1>
             <div className="info price">
                 <img src={price}/>
-                <p>{service["price"]} RON (1 DEC: {service["price"] + 10} RON)</p>
+                <p>{service["price"]} RON</p>
             </div>
             <div className="info time">
                 <img src={clock}/>

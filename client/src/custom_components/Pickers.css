@@ -1,0 +1,195 @@
+/* Stiluri comune pentru DatePicker și TimePicker */
+
+.picker {
+    position: relative;
+}
+
+.picker-trigger {
+    width: 10rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: unset;
+    border-radius: 0.5em;
+    background: #2d3339;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+}
+
+.picker-trigger.empty {
+    color: #878e95;
+}
+
+.picker.open .picker-trigger,
+.picker-trigger:focus-visible {
+    color: #fdcc62;
+    outline: 1px solid rgba(253, 204, 98, 0.6);
+}
+
+.picker-popup {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    z-index: 20;
+    padding: 0.75rem;
+    background: #191c20;
+    border: 1px solid #2d3339;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
+}
+
+.picker-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+}
+
+.picker-link {
+    padding: 0.2rem 0.4rem;
+    border: unset;
+    background: transparent;
+    color: #97b9db;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.picker-link:hover {
+    color: #fdcc62;
+}
+
+/* ---------- Calendar ---------- */
+
+.calendar {
+    width: 15.5rem;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.calendar-title {
+    color: white;
+    font-weight: 500;
+}
+
+.calendar-nav {
+    width: 1.8rem;
+    height: 1.8rem;
+    border: unset;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #838c9a;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.calendar-nav:hover {
+    background: #2d3339;
+    color: white;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.15rem;
+}
+
+.calendar-weekday {
+    padding: 0.25rem 0;
+    color: #838c9a;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    border: unset;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.calendar-day:hover:not(:disabled) {
+    background: #2d3339;
+}
+
+.calendar-day.outside {
+    color: #5b626b;
+}
+
+.calendar-day.today {
+    outline: 1px solid #838c9a;
+}
+
+.calendar-day.selected {
+    background: #fdcc62;
+    color: #101214;
+    font-weight: 600;
+}
+
+.calendar-day:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* ---------- Oră ---------- */
+
+.time-popup {
+    display: flex;
+    flex-direction: column;
+}
+
+.time-columns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.time-list {
+    position: relative; /* necesar pentru centrarea valorii selectate */
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    width: 3.5rem;
+    height: 12rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #2d3339 transparent;
+}
+
+.time-item {
+    flex-shrink: 0;
+    padding: 0.35rem 0;
+    border: unset;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.time-item:hover:not(:disabled) {
+    background: #2d3339;
+}
+
+.time-item:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+.time-item.selected {
+    background: #fdcc62;
+    color: #101214;
+    font-weight: 600;
+}

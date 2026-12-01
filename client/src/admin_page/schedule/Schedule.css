@@ -60,7 +60,7 @@
 		height: 1.8rem;
 		width: 3rem;
 		border: 1px solid #37393b;
-		border-radius: 1.2rem;
+		border-radius: 0.5rem;
 		padding: 0 1rem;
 	}
 
@@ -71,11 +71,12 @@
 	}
 
 	.add:hover {
-		border-color: white;
+		border-color: #6b727a;
+		background-color: #2d3339;
 	}
 
 	.add:hover .icon {
-		mix-blend-mode: normal;
+		opacity: 1;
 	}
 
 	.edit-actions {

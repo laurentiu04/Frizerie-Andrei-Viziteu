@@ -30,8 +30,8 @@ function Home() {
 				<span >
 					<Link className="main" to="/programare">PROGRAMEAZĂ-TE</Link>
 				</span>
-					<p>PE 1 DECEMBRIE PREȚURILE SE VOR ACTUALIZA!</p>
-					<Link className="second" to="/servicii">VEZI DETALII AICI</Link>
+					{/* <p>PE 1 DECEMBRIE PREȚURILE SE VOR ACTUALIZA!</p>
+					<Link className="second" to="/servicii">VEZI DETALII AICI</Link> */}
 				</div>
 			</div>
 		</>

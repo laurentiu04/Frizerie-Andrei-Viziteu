@@ -1,4 +1,7 @@
 import { useEffect, useState, useRef } from "react";
+import Select from "../../custom_components/Select.jsx"
+import DatePicker from "../../custom_components/DatePicker.jsx";
+import TimePicker from "../../custom_components/TimePicker.jsx";
 import "./WorkHours.css"
 
 // < IMAGE IMPORTS ===========================>
@@ -13,6 +16,11 @@ function WorkHours({ hours, newData, reset }) {
     const end_hour_ref = useRef(null);
     const [startHour, setStartHour] = useState("");
     const [endHour, setEndHour] = useState("");
+    const [showMenu, setShowMenu] = useState(false);
+    const [specialStartDate, setStartDate] = useState(null);
+    const [specialEndDate, setEndDate] = useState(null);
+    const [specialStartTime, setStartTime] = useState(null);
+    const [specialEndTime, setEndTime] = useState(null);
 
     function restrictLetter(e) {
         // Permitem tastele de control (Backspace, Delete, Tab, Escape, Enter, Săgeți)
@@ -106,6 +114,37 @@ function WorkHours({ hours, newData, reset }) {
         }
     };
 
+    const isSpecialValid = () => {
+        if (!specialStartDate || !specialEndDate || !specialStartTime || !specialEndTime) return false;
+        if (specialEndDate < specialStartDate) return false;
+        // în aceeași zi, închiderea trebuie să fie după deschidere ("HH:MM" se compară corect ca string)
+        if (specialStartDate.getTime() === specialEndDate.getTime()) {
+            return specialStartTime < specialEndTime;
+        }
+        return true;
+    };
+
+    const closeMenu = () => {
+        setShowMenu(false);
+        setStartDate(null);
+        setEndDate(null);
+        setStartTime(null);
+        setEndTime(null);
+    };
+
+    const handleAddSpecial = () => {
+        if (!isSpecialValid()) return;
+
+        const entry = {
+            startDate: specialStartDate,  // Date
+            endDate: specialEndDate,      // Date
+            openTime: specialStartTime,   // "09:00"
+            closeTime: specialEndTime,    // "21:00"
+        };
+        // TODO: trimite entry către părinte (ex. prop onAddSpecial(entry))
+        closeMenu();
+    };
+
     useEffect(() => {
         const sendNewData = () => {
             newData({ start: startHour, end: endHour });
@@ -181,9 +220,46 @@ function WorkHours({ hours, newData, reset }) {
                         <p>Program special</p>
                     </div>
                     <div className="main-content">
-                        <span className="add schedule" onClick={() => null}>
+                        <span className="add schedule" onClick={() => setShowMenu(true)}>
                             <img className="icon" src={plus_img} />
                         </span>
+                        {showMenu ? (
+                            <>
+                                <div className="add-menu">
+                                    <div className="menu-title">
+                                        <h1>Adaugă un program special</h1>
+                                        <p>Selectează intervalele de dată și oră</p>
+                                    </div>
+                                    <div>
+                                        <section>
+                                            <p>Dată începere</p>
+                                            <DatePicker value={specialStartDate} onChange={setStartDate} />
+                                        </section>
+                                        <section>
+                                            <p>Dată sfârșire</p>
+                                            <DatePicker value={specialEndDate} onChange={setEndDate} minDate={specialStartDate} />
+                                        </section>
+                                        <section>
+                                            <p>Oră deschidere</p>
+                                            <TimePicker value={specialStartTime} onChange={setStartTime} />
+                                        </section>
+                                        <section>
+                                            <p>Oră închidere</p>
+                                            <TimePicker value={specialEndTime} onChange={setEndTime} />
+                                        </section>
+                                    </div>
+                                    <div className="actions">
+                                        <span
+                                            className={"button add" + (isSpecialValid() ? "" : " disabled")}
+                                            onClick={handleAddSpecial}
+                                        >
+                                            Adaugă
+                                        </span>
+                                        <span className="button cancel" onClick={closeMenu}>Anulează</span>
+                                    </div>
+                                </div>
+                            </>
+                        ) : null}
                     </div>
                 </section>
             </div>

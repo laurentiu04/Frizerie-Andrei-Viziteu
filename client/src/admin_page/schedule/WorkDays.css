@@ -43,7 +43,7 @@
         z-index: 3;
         inset: 0;
         margin: auto;
-        width: 95%;
+        width: 30rem;
         height: min-content;
         background-color: #1a1e22;
         box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
@@ -341,7 +341,7 @@
 
         .addDayMenu {
             gap: 1rem;
-
+            width: 95%;
             .section {
                 flex-direction: column;
                 gap: 0;
