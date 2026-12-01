@@ -11,8 +11,8 @@ import Select from "../../custom_components/Select"
 // <====================================>
 
 function Bookings() {
-  const [reloadVar, setReloadVar] = useState(-1);
-  const [loadingFlag, setLoading] = useState(false);
+	const [reloadVar, setReloadVar] = useState(-1);
+	const [loadingFlag, setLoading] = useState(false);
 	const [dayOps, setDayOps] = useState(null);
 
 	const [currentRowEdited, setCurrentEdited] = useState(-1);
@@ -35,10 +35,10 @@ function Bookings() {
 	useEffect(() => {
 		const fetchData = async () => {
 
-      const dates = await getBookingDates();
+			const dates = await getBookingDates();
 			setDayOps(dates);
-      setSelectedDay(dates[0].value);
-      setTimeout(null, 10)
+			setSelectedDay(dates[0].value);
+			setTimeout(null, 10)
 		};
 
 		fetchData();
@@ -62,33 +62,33 @@ function Bookings() {
 	};
 
 	// >=================> Bookings loading for selected day <===============<
-useEffect(() => {
-  let cancelled = false;
+	useEffect(() => {
+		let cancelled = false;
 
-  async function loadBookings() {
-    setBookings([]);
-    setLoading(true);
+		async function loadBookings() {
+			setBookings([]);
+			setLoading(true);
 
-    try {
-      const entries_data = await getBookingsFor(selectedDay);
-      if (cancelled) return;
+			try {
+				const entries_data = await getBookingsFor(selectedDay);
+				if (cancelled) return;
 
-      if (entries_data) {
-        setBookings(
-          [...entries_data].sort((a, b) => toMin(a.time) - toMin(b.time)),
-        );
-      }
-    } finally {
-      if (!cancelled) setLoading(false);
-    }
-  }
+				if (entries_data) {
+					setBookings(
+						[...entries_data].sort((a, b) => toMin(a.time) - toMin(b.time)),
+					);
+				}
+			} finally {
+				if (!cancelled) setLoading(false);
+			}
+		}
 
-  loadBookings();
+		loadBookings();
 
-  return () => {
-    cancelled = true;
-  };
-}, [selectedDay, reloadVar]);
+		return () => {
+			cancelled = true;
+		};
+	}, [selectedDay, reloadVar]);
 	// <=================================================================>
 
 	// >===================> Edit options loading <======================<
@@ -104,31 +104,31 @@ useEffect(() => {
 
 	useEffect(() => {
 		const getEditTimeOptions = async () => {
-      setEditTimeOps([])
-      const hour_slots = await getAvailableBookingSlots(editServiceSelect, editDaySelect).then(
-        
-      );
+			setEditTimeOps([])
+			const hour_slots = await getAvailableBookingSlots(editServiceSelect, editDaySelect).then(
 
-      const final_slots = hour_slots.map((a) => ({
-        value: formatTime(a),
-        label: <p>{formatTime(a)}</p>
-        })
-      );
-      
-      setEditTimeOps(final_slots)
+			);
+
+			const final_slots = hour_slots.map((a) => ({
+				value: formatTime(a),
+				label: <p>{formatTime(a)}</p>
+			})
+			);
+
+			setEditTimeOps(final_slots)
 		};
 
 		if (currentRowEdited != -1) getEditTimeOptions();
 	}, [
-    currentRowEdited,
-    editDaySelect,
+		currentRowEdited,
+		editDaySelect,
 		editServiceSelect
 	]);
 
 	// <========================================================>
 
 	const setToEdit = (index) => {
-    const currentData = bookings[index];
+		const currentData = bookings[index];
 		setEditID(currentData._id);
 		setEditName(currentData.name);
 		setEditPhone(currentData.phone);
@@ -137,7 +137,7 @@ useEffect(() => {
 		setEditTimeSelect(currentData.time);
 		setEditServiceSelect(currentData.service);
 		setCurrentEdited(index);
-    setTimeout(() => setShowEditWindow(true), 400);
+		setTimeout(() => setShowEditWindow(true), 400);
 
 	};
 
@@ -208,10 +208,10 @@ useEffect(() => {
 	return (
 		<>
 			<div className="bookings-ct">
-					{/* >===========================================================< */}
-					<div className="day-slider-ct">
-						<Select options={dayOps} selected={selectedDay} onChange={setSelectedDay}/>
-					</div>
+				{/* >===========================================================< */}
+				<div className="day-slider-ct">
+					<Select options={dayOps} selected={selectedDay} onChange={setSelectedDay} />
+				</div>
 				{/* <====================================================================================> */}
 				<div className="booklist-ct">
 					<div className="grid-headers">
@@ -224,8 +224,8 @@ useEffect(() => {
 						<p>Creat la</p>
 						<p>Edit</p>
 					</div>
-          <div className="bookings-list">
-            {loadingFlag && <img className="bookingsLoadingAnim" src={ loading} />}
+					<div className="bookings-list">
+						{loadingFlag && <img className="bookingsLoadingAnim" src={loading} />}
 						{bookings.map((book, index) => (
 							<div className="grid-row" key={index}>
 								<p>{index + 1}</p>
@@ -328,7 +328,7 @@ useEffect(() => {
 						/>
 						<input
 							defaultValue={editDetails}
-              onChange={(ev) => setEditDetails(ev.currentTarget.value)}
+							onChange={(ev) => setEditDetails(ev.currentTarget.value)}
 							placeholder="Detalii suplimentare"
 						/>
 						<div className="actions">

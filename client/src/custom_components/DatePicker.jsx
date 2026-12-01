@@ -21,7 +21,7 @@ const formatDate = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getF
  * onChange: (Date) => void   (data la ora 00:00, fus orar local)
  * minDate:  Date | null      (zilele dinainte sunt dezactivate)
  */
-function DatePicker({ value, onChange, minDate = null, placeholder = "-- / -- / ----" }) {
+function DatePicker({ value, onChange, minDate = null, maxDate = null, excludeIntervals = [], placeholder = "-- / -- / ----" }) {
     const [open, setOpen] = useState(false);
     const [viewDate, setViewDate] = useState(() => startOfDay(value ?? new Date()));
     const rootRef = useRef(null);
@@ -62,6 +62,16 @@ function DatePicker({ value, onChange, minDate = null, placeholder = "-- / -- / 
 
     const today = new Date();
     const min = minDate ? startOfDay(minDate) : null;
+    const max = maxDate ? startOfDay(maxDate) : null;
+    const blocked = excludeIntervals.map(({ start, end }) => ({
+        start: startOfDay(start),
+        end: startOfDay(end),
+    }));
+
+    const isDisabled = (date) =>
+        (min !== null && date < min) ||
+        (max !== null && date > max) ||
+        blocked.some(({ start, end }) => date >= start && date <= end);
 
     const changeMonth = (delta) => setViewDate(new Date(year, month + delta, 1));
 
@@ -107,7 +117,7 @@ function DatePicker({ value, onChange, minDate = null, placeholder = "-- / -- / 
                                     type="button"
                                     key={date.getTime()}
                                     className={classes.join(" ")}
-                                    disabled={min !== null && date < min}
+                                    disabled={isDisabled(date)}
                                     onClick={() => select(date)}
                                 >
                                     {date.getDate()}
@@ -117,7 +127,7 @@ function DatePicker({ value, onChange, minDate = null, placeholder = "-- / -- / 
                     </div>
 
                     <div className="picker-footer">
-                        <button type="button" className="picker-link" onClick={() => select(new Date())}>
+                        <button type="button" className="picker-link" disabled={isDisabled(startOfDay(today))} onClick={() => select(new Date())}>
                             Azi
                         </button>
                     </div>

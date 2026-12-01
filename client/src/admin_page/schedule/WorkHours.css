@@ -63,6 +63,142 @@
         outline: 1px solid rgba(258, 204, 86, 1);
     }
 
+    .deleted-specials {
+        .label {
+            background-color: #fdcc62;
+            color: #191c20;
+            width: max-content;
+            padding: 0.25rem 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .entry  {
+             background-color: #2d3339;
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            gap: 0.25rem;
+            position: relative;
+            width: max-content;
+
+            p {
+                margin: 0;
+                transition: all 0.2s ease-in-out;
+            }
+
+            .date {
+                font-weight: 400;
+            }
+
+            .time {
+                font-size: 0.8rem;
+                color: #acb7c5;
+            }
+
+            img {
+                width: 1.5rem;
+                position: absolute;
+                inset: 0;
+                margin: auto;
+                opacity: 0;
+                transition: all 0.2s ease-in-out;
+                cursor: pointer;
+                filter: brightness(10);
+                transform: rotate(45deg);
+            }
+        }
+
+        .entry:has(img:hover) {
+            background-color: #2d3339;
+            outline: none;
+
+            img {
+                filter: brightness(2.5);
+            }
+        }
+
+        .entry:hover {
+            img {
+                opacity: 1;
+            }
+
+            p {
+                opacity: 0;
+                user-select: none;
+            }
+        }
+
+        
+        .entry.delete {
+            outline: 1px solid #e46363;
+            background-color: #923a3a;
+        }
+    }
+
+    .new-special-entries {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+
+        .entry {
+            background-color: #2d3339;
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            gap: 0.25rem;
+            position: relative;
+
+            p {
+                margin: 0;
+                transition: all 0.2s ease-in-out;
+
+            }
+
+            .date {
+                font-weight: 400;
+            }
+
+            .time {
+                font-size: 0.8rem;
+                color: #acb7c5;
+            }
+
+            img {
+                width: 1.5rem;
+                position: absolute;
+                inset: 0;
+                margin: auto;
+                opacity: 0;
+                transition: all 0.2s ease-in-out;
+                cursor: pointer;
+                filter: brightness(10);
+            }
+
+        }
+
+        .entry:has(img:hover) {
+            background-color: #923a3a;
+
+            img {
+                filter: brightness(2.5);
+            }
+        }
+
+        .entry:hover {
+            img {
+                opacity: 1;
+            }
+
+            p {
+                opacity: 0;
+                user-select: none;
+            }
+        }
+    }
+
     .add-menu {
         position: absolute;
         width: max-content;
@@ -75,6 +211,7 @@
         display: flex;
         flex-direction: column;
         gap: 2.5rem;
+        z-index: 5;
 
         .menu-title h1 {
             font-weight: 500;

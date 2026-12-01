@@ -22,7 +22,9 @@ function Schedule() {
 	const [services, setUpdatedServices] = useState([]);
 	const [newEdit, setNewEdit] = useState(false);
 	const [freeDays, setFreeDays] = useState([]);
-	const [deletedFreeDays, setDeletedDays] = useState([]);	
+	const [deletedFreeDays, setDeletedDays] = useState([]);
+
+	const [specialEntries, setSpecialEntries] = useState([]);
 
 	useEffect(() => {
 		const getWorkData = async () => {
@@ -32,6 +34,7 @@ function Schedule() {
 				if (workData.data == null) console.log("no work data found");
 				else {
 					setCurrentWorkData(workData.data);
+					setSpecialEntries(workData.data.special_days)
 				}
 
 				setDataLoaded(true);
@@ -60,7 +63,7 @@ function Schedule() {
 		};
 
 		checkNewEdit();
-	}, [newHours, freeDays, deletedFreeDays, services]);
+	}, [newHours, freeDays, deletedFreeDays, services, specialEntries]);
 
 	async function saveEdit() {
 		setSaving(true);
@@ -107,6 +110,23 @@ function Schedule() {
 			changes.services = newServiceDetails;
 		}
 
+		const dbSpecial = currentWorkData?.special_days ?? [];
+		const specialChanged =
+			specialEntries.some((e) => !e._id) ||        // există intrări noi
+			specialEntries.length !== dbSpecial.length;  // s-a șters ceva
+
+		if (specialChanged) {
+			changes.special_days = specialEntries.map(
+				({ _id, startDate, endDate, openTime, closeTime }) => ({
+					_id, // undefined la cele noi, dispare la serializare
+					startDate,
+					endDate,
+					openTime,
+					closeTime,
+				}),
+			);
+		}
+
 		try {
 			const response = await axios.post("/api/work-info", changes);
 			if (response.status == 200) {
@@ -130,9 +150,11 @@ function Schedule() {
 					hours={{ start: currentWorkData.start_hour, end: currentWorkData.end_hour }}
 					newData={setNewHours}
 					reset={resetSignal}
+					setSpecialEntries={setSpecialEntries}
+					specialEntries={specialEntries}
 				/>
-				<WorkDays dbFreeDays={currentWorkData.free_days} newDays={setFreeDays} reset={resetSignal} deletedFreeDays={deletedFreeDays} setDeleted={setDeletedDays}/>
-				<Services dbServices={currentWorkData.services} newServices={setUpdatedServices} reset={resetSignal} services={services} setUpdatedServices={setUpdatedServices}/>
+				<WorkDays dbFreeDays={currentWorkData.free_days} newDays={setFreeDays} reset={resetSignal} deletedFreeDays={deletedFreeDays} setDeleted={setDeletedDays} />
+				<Services dbServices={currentWorkData.services} newServices={setUpdatedServices} reset={resetSignal} services={services} setUpdatedServices={setUpdatedServices} />
 				<div className={newEdit ? "edit-actions" : "edit-actions disabled"}>
 					<span
 						onClick={saveEdit}

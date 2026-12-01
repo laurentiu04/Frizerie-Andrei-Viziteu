@@ -8,9 +8,10 @@ import "./WorkHours.css"
 import clock_img from "../assets/clock.png";
 import clock_special_img from "../assets/time-star.png";
 import plus_img from "../assets/plus.png";
+import delete_img from "../assets/delete.png"
 // <==========================================>
 
-function WorkHours({ hours, newData, reset }) {
+function WorkHours({ hours, newData, reset, setSpecialEntries, specialEntries }) {
 
     const start_hour_ref = useRef(null);
     const end_hour_ref = useRef(null);
@@ -21,6 +22,8 @@ function WorkHours({ hours, newData, reset }) {
     const [specialEndDate, setEndDate] = useState(null);
     const [specialStartTime, setStartTime] = useState(null);
     const [specialEndTime, setEndTime] = useState(null);
+    const initialSpecialEntries = useRef(structuredClone(specialEntries));
+    const [deletedSpecial, setDeletedSpecial] = useState([]);
 
     function restrictLetter(e) {
         // Permitem tastele de control (Backspace, Delete, Tab, Escape, Enter, Săgeți)
@@ -49,6 +52,8 @@ function WorkHours({ hours, newData, reset }) {
             setStartHour("");
             setEndHour("");
             newData({ start: "", end: "" })
+            setSpecialEntries(initialSpecialEntries.current);
+            setDeletedSpecial([])
         }
 
         resetValues();
@@ -114,14 +119,21 @@ function WorkHours({ hours, newData, reset }) {
         }
     };
 
+    const toMinutes = (hhmm) => {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+    };
+
     const isSpecialValid = () => {
         if (!specialStartDate || !specialEndDate || !specialStartTime || !specialEndTime) return false;
-        if (specialEndDate < specialStartDate) return false;
-        // în aceeași zi, închiderea trebuie să fie după deschidere ("HH:MM" se compară corect ca string)
-        if (specialStartDate.getTime() === specialEndDate.getTime()) {
-            return specialStartTime < specialEndTime;
-        }
-        return true;
+
+        // deschiderea trebuie să fie strict înainte de închidere, mereu
+        if (toMinutes(specialStartTime) >= toMinutes(specialEndTime)) return false;
+
+        // data de sfârșit nu poate fi înaintea celei de început (comparăm doar ziua)
+        const start = new Date(specialStartDate.getFullYear(), specialStartDate.getMonth(), specialStartDate.getDate());
+        const end = new Date(specialEndDate.getFullYear(), specialEndDate.getMonth(), specialEndDate.getDate());
+        return end >= start;
     };
 
     const closeMenu = () => {
@@ -132,18 +144,44 @@ function WorkHours({ hours, newData, reset }) {
         setEndTime(null);
     };
 
+    const formatDate = (d) =>
+        d.toLocaleDateString("ro-RO", { day: "numeric", month: "short", year: "numeric" })
+            .replace(".", "");
+
     const handleAddSpecial = () => {
         if (!isSpecialValid()) return;
 
         const entry = {
-            startDate: specialStartDate,  // Date
-            endDate: specialEndDate,      // Date
+            startDate: formatDate(specialStartDate),  // Date
+            endDate: formatDate(specialEndDate),      // Date
             openTime: specialStartTime,   // "09:00"
             closeTime: specialEndTime,    // "21:00"
         };
-        // TODO: trimite entry către părinte (ex. prop onAddSpecial(entry))
+
+        setSpecialEntries((prev) => (
+            prev.concat([entry])
+        ));
+
         closeMenu();
     };
+
+    const handleDeleteSpecial = (entry) => {
+        if (deletedSpecial.includes(entry)) {
+            setDeletedSpecial((prev) => (
+                prev.filter((el) => (el !== entry))
+            ))
+            setSpecialEntries((prev) => (
+                prev.concat([entry])
+            ))
+        } else {
+            setDeletedSpecial((prev) => (
+                prev.concat([entry])
+            ))
+            setSpecialEntries(((prev) => (
+                prev.filter((el) => (el !== entry))
+            )))
+        }
+    }
 
     useEffect(() => {
         const sendNewData = () => {
@@ -152,6 +190,34 @@ function WorkHours({ hours, newData, reset }) {
 
         sendNewData();
     }, [startHour, endHour])
+
+    const blockedIntervals = (specialEntries ?? []).map((e) => ({
+        start: new Date(e.startDate),
+        end: new Date(e.endDate),
+    }));
+
+    const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+    const maxEnd = (() => {
+        if (!specialStartDate) return null;
+        const start = startOfDay(specialStartDate);
+
+        // primul program care începe după data de început aleasă
+        const nextStart = blockedIntervals
+            .map((i) => startOfDay(i.start))
+            .filter((s) => s > start)
+            .sort((a, b) => a - b)[0];
+
+        // sfârșitul poate fi cel mult ziua dinainte
+        return nextStart
+            ? new Date(nextStart.getFullYear(), nextStart.getMonth(), nextStart.getDate() - 1)
+            : null;
+    })();
+
+    const handleStartDate = (date) => {
+        setStartDate(date);
+        setEndDate(null); // sfârșitul ales anterior poate deveni invalid
+    };
 
     return (
         <>
@@ -223,6 +289,39 @@ function WorkHours({ hours, newData, reset }) {
                         <span className="add schedule" onClick={() => setShowMenu(true)}>
                             <img className="icon" src={plus_img} />
                         </span>
+                        {specialEntries && specialEntries.length > 0 &&
+                            <div className="new-special-entries">
+                                {specialEntries.map((entry, index) => (
+                                    entry._id ? (
+                                        <span key={entry._id} className="entry">
+                                            <p className="date">
+                                                {formatDate(new Date(entry.startDate))} - {formatDate(new Date(entry.endDate))}
+                                            </p>
+                                            <p className="time">{entry.openTime} - {entry.closeTime}</p>
+                                            <img src={delete_img} onClick={() => handleDeleteSpecial(entry)} />
+                                        </span>
+                                    ) : (
+                                        <span key={index} className="entry new">
+                                            <p className="date">{entry.startDate} - {entry.endDate}</p>
+                                            <p className="time">{entry.openTime} - {entry.closeTime}</p>
+                                            <img src={delete_img} onClick={(ev) => setSpecialEntries((prev) => prev.filter((e) => e !== entry))} />
+                                        </span>
+                                    )
+                                ))}
+                            </div>
+                        }
+                        {deletedSpecial.length > 0 && (
+                            <div className="deleted-specials">
+                                <p className="label">Șterge</p>
+                                {deletedSpecial.map((entry, index) => (
+                                    <span key={index} className="entry new delete">
+                                        <p className="date">{formatDate(new Date(entry.startDate))} - {formatDate(new Date(entry.endDate))}</p>
+                                        <p className="time">{entry.openTime} - {entry.closeTime}</p>
+                                        <img src={plus_img} onClick={() => handleDeleteSpecial(entry)} />
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                         {showMenu ? (
                             <>
                                 <div className="add-menu">
@@ -233,11 +332,22 @@ function WorkHours({ hours, newData, reset }) {
                                     <div>
                                         <section>
                                             <p>Dată începere</p>
-                                            <DatePicker value={specialStartDate} onChange={setStartDate} />
+                                            <DatePicker
+                                                value={specialStartDate}
+                                                onChange={handleStartDate}
+                                                minDate={new Date()}
+                                                excludeIntervals={blockedIntervals}
+                                            />
                                         </section>
                                         <section>
                                             <p>Dată sfârșire</p>
-                                            <DatePicker value={specialEndDate} onChange={setEndDate} minDate={specialStartDate} />
+                                            <DatePicker
+                                                value={specialEndDate}
+                                                onChange={setEndDate}
+                                                minDate={specialStartDate ?? new Date()}
+                                                maxDate={maxEnd}
+                                                excludeIntervals={blockedIntervals}
+                                            />
                                         </section>
                                         <section>
                                             <p>Oră deschidere</p>
