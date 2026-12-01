@@ -159,7 +159,10 @@ return (
                         <>
                             <span className="overlay"></span>
                             <div className="addDayMenu">
-                                <h1>Adaugă o zi liberă</h1>
+                                <div className="menu-title">
+                                    <h1>Adaugă o zi liberă</h1>
+                                    <p>Selectează data pentru ziua liberă</p>
+                                </div>
                                 <div className="section">
                                     <div className="name">
                                         <p>An </p>

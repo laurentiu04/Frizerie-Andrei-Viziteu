@@ -45,24 +45,29 @@
         margin: auto;
         width: 30rem;
         height: min-content;
-        background-color: #1a1e22;
-        box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+        background-color: #101214;
+        /* box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px; */
         border-radius: 1rem;
         box-sizing: border-box;
         display: flex;
         gap: 0.5rem;
         animation: scaleIn forwards 0.3s ease-in-out, fadeIn forwards 0.4s ease-in-out;
         justify-content: space-between;
-        padding: 1rem 2rem;
+        padding: 2rem 2rem;
 
-        h1 {
-            text-transform: uppercase;
-            font-size: 1.5rem;
-            font-weight: 500;
-            width: 100%;
-            text-align: center;
-            margin-bottom: 2rem;
-            color: rgba(258, 204, 86, 1);
+        .menu-title {
+            h1 {
+                font-weight: 500;
+                width: 100%;
+                margin: 0;
+                font-size: 2rem;
+            }
+
+            p {
+                margin: 0;
+                font-size: 1rem;
+                color: #4f5f70;
+            }
         }
 
         .section {

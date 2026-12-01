@@ -274,3 +274,12 @@
         }
     }
 }
+
+@media (max-width: 600px) {
+    .work-hours {
+        .add-menu {
+            width: 95%;
+            box-sizing: border-box;
+        }
+    }
+}
